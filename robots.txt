@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://techspaninfotech.github.io/sahityadhara/sitemap.xml
