@@ -74,6 +74,9 @@ const home = `<section class="hero"><div class="wrap"><div class="copy"><b>${ico
 <section class="steps">${heading("प्रकाशन प्रक्रिया")}<ol class="wrap">${map(s.steps, (t) => `<li>${t}</li>`)}</ol></section>${form}`;
 const footer = `<footer><div class="wrap"><div>${logo}<p>${s.tag}</p>${map(Object.entries(s.social), ([k, v]) => (v ? link(v, k) : ""))}</div><div><b>द्रुत दुवे</b>${nav}</div><div><b>प्रकाशन सेवा</b>${map(serviceNames.slice(0, 5), (t) => link("./#services", t))}</div><div><b>धोरणे</b>${map(Object.entries(policies), ([k, [title]]) => link(k + "/", title))}</div>${contacts}</div><center>© साहित्यधारा | सर्व हक्क राखीव. <time>${new Date().getFullYear()}</time></center></footer>`;
 const urls = [];
+copy("favicon.ico", "dist/favicon.ico");
+const favicons = (prefix = "") => `<link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}assets/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/apple-touch-icon.png">`;
+
 function page(path, title, desc, body, book) {
   const url = base + path;
   urls.push(url);
@@ -96,7 +99,7 @@ function page(path, title, desc, body, book) {
       };
   write(
     path + "index.html",
-    `<!doctype html><html lang="mr"><head><meta charset="utf-8"><base href="${path ? "../" : "./"}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | साहित्यधारा</title><meta name="description" content="${desc}"><meta name="keywords" content="${s.keywords}, Marathi Digital Publishing, Sahityadhara"><link rel="canonical" href="${url}"><meta property="og:title" content="${title} | साहित्यधारा"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:type" content="${book ? "book" : "website"}"><meta property="og:image" content="${base + (book?.cover || "assets/art.webp")}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/site.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", url: book ? url : base, ...schema })}</script><script defer src="assets/site.js"></script></head>
+    `<!doctype html><html lang="mr"><head><meta charset="utf-8"><base href="${path ? "../" : "./"}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | साहित्यधारा</title><meta name="description" content="${desc}"><meta name="keywords" content="${s.keywords}, Marathi Digital Publishing, Sahityadhara"><link rel="canonical" href="${url}"><meta property="og:title" content="${title} | साहित्यधारा"><meta property="og:url" content="${url}"><meta property="og:description" content="${desc}"><meta property="og:type" content="${book ? "book" : "website"}"><meta property="og:image" content="${base + (book?.cover || "assets/art.webp")}"><meta name="twitter:card" content="summary_large_image">${favicons()}<link rel="stylesheet" href="assets/site.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", url: book ? url : base, ...schema })}</script><script defer src="assets/site.js"></script></head>
 <body><header><div class="wrap">${logo}<nav id="nav">${nav}</nav>${link("tel:+91" + s.phones[0], icon("phone-call") + "संपर्क साधा", "btn")}<button id="menu" aria-label="मेनू" aria-expanded="false" aria-controls="nav">${icon("menu")}</button></div></header><main>${body}</main>${footer}
 <button id="top" hidden aria-label="वर जा">${icon("arrow-up")}</button><div class="floating" hidden>${contacts}</div><button id="whatsapp" aria-expanded="false" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="none" stroke="white" stroke-width="2" d="M5 23a13 13 0 1 1 5 5l-7 2Z"/><path fill="white" d="M10 9q2-1 3 2l1 2-2 2q1 3 6 5l2-2 4 2q0 5-6 3Q9 19 9 12Z"/></svg></button></body></html>`,
   );
@@ -136,7 +139,7 @@ for (const file of readdirSync("reader").filter((f) => f.endsWith(".html"))) {
   const path = "reader/" + file;
   write(
     path,
-    readFileSync(path, "utf8").replace(
+    readFileSync(path, "utf8").replace('<meta charset="utf-8">', match => match + favicons("../")).replace(
       '× बंद</button><a href="index.html">',
       '× बंद</button><a href="../">साहित्यधारा</a><a href="index.html">',
     ),
