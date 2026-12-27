@@ -11,7 +11,7 @@ The development server builds and serves dist on port 8000. Run npm run build af
 
 ## Deployment
 
-Build from a clean checkout using npm ci and npm run build. Publish only dist/ to a static host with HTTPS and directory index support. Set SITE_URL to the final public URL including any path prefix before building for accurate canonical URLs, previews, robots and sitemap. The default is https://techspaninfotech.github.io/sahityadhara/ . Do not point the original Kapildhara subdomain at this build.
+Build from a clean checkout using npm ci and npm run build. Publish only dist/ to a static host with HTTPS and directory index support. Set SITE_URL to the final public URL including any path prefix before building for accurate canonical URLs, previews, robots and sitemap. The default is https://sahityadhara.in/ . Do not point the original Kapildhara subdomain at this build.
 
 For GitHub Pages compatibility, choose GitHub Actions under Settings → Pages and manually run the Pages workflow from the merged default branch. Set the SITE_URL repository variable if using a custom domain. Check GitHub Pages usage limits before launch. Use a host that permits commercial business sites for this publishing service.
 

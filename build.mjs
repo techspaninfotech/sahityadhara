@@ -8,7 +8,7 @@ import {
 import s from "./site.json" with { type: "json" };
 import policies from "./policies.json" with { type: "json" };
 const base = new URL(
-  process.env.SITE_URL || "https://techspaninfotech.github.io/sahityadhara/",
+  process.env.SITE_URL || "https://sahityadhara.in/",
 ).href.replace(/\/?$/, "/");
 const write = (name, body) => writeFileSync("dist/" + name, body);
 mkdirSync("dist", { recursive: true });
@@ -142,3 +142,4 @@ for (const file of readdirSync("reader").filter((f) => f.endsWith(".html"))) {
     ),
   );
 }
+if (new URL(base).hostname === "sahityadhara.in") copy("CNAME", "dist/CNAME");
